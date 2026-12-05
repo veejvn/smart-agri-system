@@ -7,7 +7,7 @@ services:
     region: singapore
     plan: 0.5c-512mb
     dockerfilePath: ./backend/api-gateway/Dockerfile
-    dockerContext: ./backend/api-gateway
+    dockerContext: ./backend
     healthCheckPath: /actuator/health/readiness
     envVars:
       - key: EUREKA_HOST
@@ -48,7 +48,7 @@ services:
     region: singapore
     plan: 0.5c-512mb
     dockerfilePath: ./backend/discovery-service/Dockerfile
-    dockerContext: ./backend/discovery-service
+    dockerContext: ./backend
     envVars:
       - key: EUREKA_HOST
         fromService:
@@ -68,7 +68,7 @@ services:
     region: singapore
     plan: 0.5c-512mb
     dockerfilePath: ./backend/auth-service/Dockerfile
-    dockerContext: ./backend/auth-service
+    dockerContext: ./backend
     envVars:
       - key: DB_HOST
         fromDatabase:
@@ -119,7 +119,7 @@ services:
     region: singapore
     plan: 0.5c-512mb
     dockerfilePath: ./backend/user-service/Dockerfile
-    dockerContext: ./backend/user-service
+    dockerContext: ./backend
     envVars:
       - key: DB_HOST
         fromDatabase:

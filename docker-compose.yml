@@ -91,7 +91,8 @@ services:
   # Infrastructure Management (Optional entry points)
   discovery-service:
     build:
-      context: ./backend/discovery-service
+      context: ./backend
+      dockerfile: discovery-service/Dockerfile
     environment:
       - EUREKA_USER=${EUREKA_USER:-eureka}
       - EUREKA_PASSWORD=${EUREKA_PASSWORD:-eureka}
@@ -100,7 +101,8 @@ services:
 
   api-gateway:
     build:
-      context: ./backend/api-gateway
+      context: ./backend
+      dockerfile: api-gateway/Dockerfile
     ports:
       - "8080:8080"
     depends_on:
@@ -116,7 +118,8 @@ services:
 
   auth-service:
     build:
-      context: ./backend/auth-service
+      context: ./backend
+      dockerfile: auth-service/Dockerfile
     depends_on:
       - discovery-service
       - postgres-auth
@@ -134,7 +137,8 @@ services:
 
   user-service:
     build:
-      context: ./backend/user-service
+      context: ./backend
+      dockerfile: user-service/Dockerfile
     depends_on:
       - discovery-service
       - postgres-user

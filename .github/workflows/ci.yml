@@ -41,8 +41,8 @@ jobs:
           java-version: "25"
           cache: maven
       - name: Build and test ${{ matrix.service }}
-        working-directory: backend/${{ matrix.service }}
-        run: mvn -B -ntp -DskipTests=false verify
+        working-directory: backend
+        run: mvn -B -ntp -pl ${{ matrix.service }} -am -DskipTests=false verify
 
   frontend:
     name: frontend
@@ -110,7 +110,7 @@ jobs:
       - name: Build ${{ matrix.service }} without publishing
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
-          context: backend/${{ matrix.service }}
+          context: backend
           file: backend/${{ matrix.service }}/Dockerfile
           push: false
           tags: local/smart-agri-system/${{ matrix.service }}:${{ github.sha }}
@@ -166,7 +166,7 @@ jobs:
         if: steps.tag.outputs.exists != 'true'
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
-          context: backend/${{ matrix.service }}
+          context: backend
           file: backend/${{ matrix.service }}/Dockerfile
           push: true
           tags: ghcr.io/${{ github.repository }}/${{ matrix.service }}:${{ github.sha }}

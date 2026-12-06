@@ -88,6 +88,26 @@ services:
   #   networks:
   #     - backend-net
 
+  redis:
+    image: redis:7-alpine
+    command:
+      - redis-server
+      - --requirepass
+      - ${REDIS_PASSWORD:-dev_redis_password}
+      - --maxmemory
+      - 128mb
+      - --maxmemory-policy
+      - allkeys-lru
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-dev_redis_password}
+    networks:
+      - backend-net
+
   # Infrastructure Management (Optional entry points)
   discovery-service:
     build:
@@ -106,12 +126,19 @@ services:
     ports:
       - "8080:8080"
     depends_on:
-      - discovery-service
+      discovery-service:
+        condition: service_started
+      redis:
+        condition: service_healthy
     environment:
       - EUREKA_HOST=discovery-service
       - EUREKA_USER=${EUREKA_USER:-eureka}
       - EUREKA_PASSWORD=${EUREKA_PASSWORD:-eureka}
       - APP_JWT_SECRET=${JWT_SECRET}
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-dev_redis_password}
     networks:
       - backend-net
       - agriculture-net

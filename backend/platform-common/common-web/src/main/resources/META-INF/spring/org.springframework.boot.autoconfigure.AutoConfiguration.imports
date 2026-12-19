@@ -1,0 +1,2 @@
+com.agriculture.common.web.CommonWebAutoConfiguration
+com.agriculture.common.web.security.DownstreamSecurityAutoConfiguration

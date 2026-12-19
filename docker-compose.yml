@@ -209,7 +209,7 @@ services:
   #     - EUREKA_USER=${EUREKA_USER:-eureka}
   #     - EUREKA_PASSWORD=${EUREKA_PASSWORD:-eureka}
   #     - MONGO_HOST=mongodb
-  #     - SPRING_DATA_MONGODB_URI=mongodb://${MONGO_USER:-admin}:${MONGO_PASSWORD:-admin123}@mongodb:27017/weather_db?authSource=admin
+  #     - SPRING_MONGODB_URI=mongodb://${MONGO_USER:-admin}:${MONGO_PASSWORD:-admin123}@mongodb:27017/weather_db?authSource=admin
   #     - KAFKA_HOST=kafka
   #   networks:
   #     - backend-net
@@ -224,7 +224,7 @@ services:
   #     - EUREKA_HOST=discovery-service
   #     - EUREKA_USER=${EUREKA_USER:-eureka}
   #     - EUREKA_PASSWORD=${EUREKA_PASSWORD:-eureka}
-  #     - SPRING_DATA_MONGODB_URI=mongodb://${MONGO_USER:-admin}:${MONGO_PASSWORD:-admin123}@mongodb:27017/forum_db?authSource=admin
+  #     - SPRING_MONGODB_URI=mongodb://${MONGO_USER:-admin}:${MONGO_PASSWORD:-admin123}@mongodb:27017/forum_db?authSource=admin
   #   networks:
   #     - backend-net
 

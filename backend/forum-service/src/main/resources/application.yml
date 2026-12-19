@@ -8,9 +8,8 @@ spring:
     openfeign:
       circuitbreaker:
         enabled: true
-  data:
-    mongodb:
-      uri: mongodb://${MONGO_USER:admin}:${MONGO_PASSWORD:admin123}@${MONGO_HOST:localhost}:27017/forum_db?authSource=admin
+  mongodb:
+    uri: mongodb://${MONGO_USER:admin}:${MONGO_PASSWORD:admin123}@${MONGO_HOST:localhost}:27017/forum_db?authSource=admin
 
 resilience4j:
   circuitbreaker:
